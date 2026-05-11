@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player: Music for Everyone</title>
+    <link rel="icon" type="ico" href="favicon.ico">
+    <link rel="stylesheet" href="spotify.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container">
+        <div class="left ">
+            <div class="home radius">
+                <img class="close invert" src="icon/close.svg" alt="">
+                <div class="logo invert"><img src="icon/logo.svg" alt="spotify"></div>
+                <ul>
+                    <li id="homeBtn"><img class="invert" src="icon/home.svg" alt="Home">Home</li>
+                    <li id="searchBtn" style="padding-right: 0;">
+                        <img class="invert" src="icon/search.svg" alt="Search">
+                        <input type="text" id="searchInput" placeholder="Search..." autocomplete="off">
+                    </li>
+                </ul>
+            </div>
+            <div class="library radius">
+                <div class="heading">
+                    <img class="invert" src="icon/playlist.svg" alt="">
+                    <h2>Your Library</h2>
+                </div>
+                <div class="songList">
+                    <ul>
+                       
+                    </ul>
+                    <div id="noMatchSidebar" style="display: none; text-align: center; color: var(--text-secondary); margin-top: 20px; font-size: 14px;">
+                        No songs found...
+                    </div>
+                </div>
+                <div class="footer">
+                    <div class="foot">
+                        <a href="">Legal</a>
+                        <a href="">Privacy Centre</a>
+                        <a href="">Privacy Policies</a>
+                        <a href="">Cookies</a>
+                        <a href="">About Ads</a>
+                        <a href="">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right radius">
+            <div class="header">
+                <div class="nav">
+                    <img class="hamBur invert" src="icon/hamburger.svg" alt="">
+                    <i id="rightPre" class="fa-solid fa-chevron-left"></i>
+                    <i id="rightNex" class="fa-solid fa-chevron-right"></i>
+
+                </div>
+                <div class="button">
+                    <button  class="sign">Sign Up</button>
+                    <button class="login">Log in</button>
+                </div>
+            </div>
+            <div class="spotifyPlaylist">
+                <h1>Spotify PlayList</h1>
+                <div class="card-cont">  
+                </div>
+                <div id="noMatchMsg" style="display: none; text-align: center; color: var(--text-secondary); margin-top: 50px; font-family: 'Outfit', sans-serif;">
+                    <h2>No songs found 😢</h2>
+                    <p style="margin-top: 10px;">Try typing a different name or checking your spelling.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="playbar">
+            <div class="seekBar">
+                <div class="circle"></div>
+            </div>
+            <div class="aboveBar">
+                <div class="songInfo"></div>
+                <div class="playBtn">
+                    <img width="35" id="previous" src="icon/prevsong.svg" alt="">
+                    <img width="35" id="play" src="icon/play.svg" alt="">
+                    <img width="35" id="next" src="icon/nextsong.svg" alt="">
+                </div>
+                <div class="volTim">
+                    <div class="songTime"></div>
+                    <div class="volume">
+                        <img id="mute" width="25" src="icon/volume.svg" alt="">
+                        <div class="range">
+                            <input type="range" name="volume" id="volume" min="0" max="100" value="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Premium Interactive Modal -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-content glass-effect">
+            <h2 id="modalTitle">Welcome to Spotify</h2>
+            <p id="modalMessage">Join now to listen to your favorite tracks!</p>
+            <button id="closeModal" class="primary-btn">Awesome</button>
+        </div>
+    </div>
+
+    <script src="spotify.js"></script>
+</body>
+
+
+</html>

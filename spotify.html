@@ -28,8 +28,14 @@
             </div>
             <div class="library radius">
                 <div class="heading">
-                    <img class="invert" src="icon/playlist.svg" alt="">
-                    <h2>Your Library</h2>
+                    <div class="heading-left">
+                        <img class="invert" src="icon/playlist.svg" alt="">
+                        <h2>Your Library</h2>
+                    </div>
+                    <button id="addFolderBtn" class="add-folder-btn" title="Load local songs folder">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <input type="file" id="folderInput" webkitdirectory directory multiple style="display: none;">
                 </div>
                 <div class="songList">
                     <ul>

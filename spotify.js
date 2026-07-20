@@ -1,6 +1,7 @@
 let currentSong = new Audio();
 let songs = [];
 let currentSongIndex = 0;
+let localSongs = {};
 
 function secondsToMinutesSeconds(seconds) {
     if (isNaN(seconds) || seconds < 0) {
@@ -38,14 +39,15 @@ async function getSongs() {
     } catch (error) {
         // Fallback robustly so this works even if run directly from the filesystem (no server)
         return [
+            "4_Aadmi_1.mp3",
             "Beamer.mp3",
-            "GAADI%20TOP%20GEAR(KoshalWorld.Com).mp3",
-            "Gaadi%20150(KoshalWorld.Com).mp3",
+            "Chele_Chapte_1.mp3",
             "Gede(KoshalWorld.Com).mp3",
-            "Naam%20Chale.mp3",
-            "No%20Time(KoshalWorld.Com).mp3",
-            "Syahi%20Chapter%202.mp3",
-            "System%20Hilare%20Se(KoshalWorld.Com).mp3"
+            "Goli.mp3",
+            "Not_Guilty_1.mp3",
+            "Number%20Plate(KoshalWorld.Com).mp3",
+            "Smarun_Bande_1.mp3",
+            "Syahi%20Chapter%202.mp3"
         ];
     }
 }
@@ -68,8 +70,12 @@ function playMusicByIndex(index, pause = false) {
     currentSongIndex = index;
     let track = songs[currentSongIndex];
     
-    // Relative path referencing Songs folder (case-sensitive)
-    currentSong.src = "Songs/" + track;
+    // Relative path referencing Songs folder (case-sensitive) or local Object URL
+    if (localSongs && localSongs[track]) {
+        currentSong.src = localSongs[track];
+    } else {
+        currentSong.src = "Songs/" + track;
+    }
     
     if (!pause) {
         currentSong.play();
@@ -85,13 +91,7 @@ function playMusicByIndex(index, pause = false) {
     updateActiveSongHighlight();
 }
 
-async function main() {
-    songs = await getSongs();
-    
-    if (songs.length > 0) {
-        playMusicByIndex(0, true);
-    }
-   
+function renderPlaylist() {
     let songUl = document.querySelector(".songList").getElementsByTagName("ul")[0];
     songUl.innerHTML = "";
     
@@ -148,6 +148,55 @@ async function main() {
             playMusicByIndex(idx);
         });
     });
+}
+
+async function main() {
+    songs = await getSongs();
+    
+    if (songs.length > 0) {
+        playMusicByIndex(0, true);
+    }
+   
+    renderPlaylist();
+
+    // Dynamic Folder Loading Logic
+    const addFolderBtn = document.getElementById("addFolderBtn");
+    const folderInput = document.getElementById("folderInput");
+    
+    if (addFolderBtn && folderInput) {
+        addFolderBtn.addEventListener("click", () => {
+            folderInput.click();
+        });
+        
+        folderInput.addEventListener("change", (e) => {
+            const files = Array.from(e.target.files).filter(file => file.name.toLowerCase().endsWith(".mp3"));
+            if (files.length === 0) {
+                alert("No MP3 files found in the selected folder.");
+                return;
+            }
+            
+            // Clean up previous blob URLs to prevent memory leak
+            for (let key in localSongs) {
+                URL.revokeObjectURL(localSongs[key]);
+            }
+            localSongs = {};
+            songs = [];
+            
+            files.forEach(file => {
+                const name = file.name;
+                songs.push(name);
+                localSongs[name] = URL.createObjectURL(file);
+            });
+            
+            // Rerender UI
+            renderPlaylist();
+            
+            // Auto play the first loaded song
+            if (songs.length > 0) {
+                playMusicByIndex(0, true);
+            }
+        });
+    }
     
     // Playbar Attachments
     const playBtn = document.getElementById("play");

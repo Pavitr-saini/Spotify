@@ -127,19 +127,42 @@ body {
 .heading {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
     padding: 20px 24px;
     color: var(--text-secondary);
     font-family: 'Outfit', sans-serif;
     letter-spacing: 0.5px;
 }
-.heading img {
+.heading-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.heading-left img {
     width: 28px;
     opacity: 0.7;
 }
 .heading h2 {
     font-size: 16px;
     font-weight: 600;
+}
+.add-folder-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+.add-folder-btn:hover {
+    color: var(--text-primary);
+    background: var(--glass-hover);
+    transform: scale(1.1);
 }
 
 /* Song List in Library */
